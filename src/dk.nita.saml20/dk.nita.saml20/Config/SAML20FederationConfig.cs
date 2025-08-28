@@ -1050,7 +1050,8 @@ namespace dk.nita.saml20.config
         /// <returns></returns>
         public string GetIDPLoginUrl(bool forceAuthn, bool isPassive, string desiredNsisLoa, string desiredProfile, string appSwitchPlatform = null)
         {
-            return IDPSelectionUtil.GetIDPLoginUrl(Id, forceAuthn, isPassive, desiredNsisLoa, desiredProfile, appSwitchPlatform);
+            // Delegate to the utility class for proper implementation
+            return Utils.IDPSelectionUtil.GetIDPLoginUrl(Id, forceAuthn, isPassive, desiredNsisLoa, desiredProfile, appSwitchPlatform);
         }
     }
 

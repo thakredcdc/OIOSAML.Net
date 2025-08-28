@@ -1,7 +1,6 @@
 ﻿using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
-using System.Web.UI;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
@@ -28,5 +27,6 @@ using System.Web.UI;
 [assembly: InternalsVisibleTo("dk.nita.test.saml20")]
 [assembly: InternalsVisibleTo("dk.nita.saml20.ext.brs")]
 
-[assembly: WebResource("dk.nita.saml20.Protocol.Resources.DefaultStyle.css", "text/css")]
+// Note: WebResource attribute removed as it's not available in .NET Core
+// The CSS resource is now handled through the project file EmbeddedResource entry
 

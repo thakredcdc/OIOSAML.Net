@@ -20,6 +20,13 @@ namespace dk.nita.saml20.Utils
     /// </summary>
     public class IDPSelectionUtil
     {
+        // Constants moved from excluded Saml20SignonHandler for .NET Core compatibility
+        private const string IDPChoiceParameterName = "cidp";
+        private const string IDPForceAuthn = "forceAuthn";
+        private const string IDPIsPassive = "isPassive";
+        private const string NsisLoa = "nsis.loa";
+        private const string Profile = "profile";
+
         /// <summary>
         /// The event handler will be called, when no Common Domain Cookie is set, 
         /// no IDPEndPoint is marked as default in the SAML20Federation configuration,
@@ -52,11 +59,11 @@ namespace dk.nita.saml20.Utils
         public static string GetIDPLoginUrl(string idpId, bool forceAuthn, bool isPassive, string desiredNsisLoa, string desiredProfile, string appSwitchPlatform = null)
         {
             var defaultUrl =  string.Format("{0}?{1}={2}&{3}={4}&{5}={6}&{7}={8}&{9}={10}", SAML20FederationConfig.GetConfig().ServiceProvider.SignOnEndpoint.localPath,
-                Saml20SignonHandler.IDPChoiceParameterName, HttpUtility.UrlEncode(idpId),
-                Saml20SignonHandler.IDPForceAuthn, forceAuthn.ToString(),
-                Saml20SignonHandler.IDPIsPassive, isPassive.ToString(),
-                Saml20SignonHandler.NsisLoa, desiredNsisLoa,
-                Saml20SignonHandler.Profile, desiredProfile);
+                IDPChoiceParameterName, HttpUtility.UrlEncode(idpId),
+                IDPForceAuthn, forceAuthn.ToString(),
+                IDPIsPassive, isPassive.ToString(),
+                NsisLoa, desiredNsisLoa,
+                Profile, desiredProfile);
                 
             return string.IsNullOrWhiteSpace(appSwitchPlatform) ? defaultUrl : string.Format("{0}&appSwitchPlatform={1}", defaultUrl, appSwitchPlatform);
         }
